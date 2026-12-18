@@ -1,0 +1,124 @@
+{
+  "name": "yiyue-reader",
+  "version": "3.0.0",
+  "description": "亿阅：本地电子书阅读器，支持 Windows 与 Android",
+  "main": "src/main.js",
+  "author": {
+    "name": "亿阅"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node tests/e2e.js",
+    "test:pick": "node tests/tts-pick-ui.js",
+    "test:vault": "node tests/vault-ui.js",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "msedge-tts": "2.1.1"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.yiyue.reader.windows",
+    "productName": "亿阅",
+    "copyright": "Copyright © 2026 亿阅",
+    "artifactName": "Yiyue-${version}-${arch}-${target}.${ext}",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "app/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main.js"
+    },
+    "asarUnpack": [
+      "src/sapi-worker.ps1",
+      "build/icon.ico"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "亿阅",
+      "uninstallDisplayName": "亿阅",
+      "language": "2052",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "displayLanguageSelector": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "artifactName": "Yiyue-${version}-x64-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Yiyue-${version}-x64-Portable.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "txt",
+        "name": "文本文件",
+        "description": "亿阅文本图书"
+      },
+      {
+        "ext": "epub",
+        "name": "EPUB 电子书",
+        "description": "亿阅 EPUB 图书"
+      },
+      {
+        "ext": "md",
+        "name": "Markdown 文档",
+        "description": "亿阅 Markdown 文档"
+      },
+      {
+        "ext": "docx",
+        "name": "Word 文档",
+        "description": "亿阅 Word 文档"
+      },
+      {
+        "ext": "rtf",
+        "name": "RTF 文档",
+        "description": "亿阅 RTF 文档"
+      }
+    ]
+  }
+}
