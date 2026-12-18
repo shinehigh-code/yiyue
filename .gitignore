@@ -20,3 +20,4 @@ tests/fixtures/*.tmp
 .DS_Store
 Thumbs.db
 *.log
+!tests/fixtures/sample.log

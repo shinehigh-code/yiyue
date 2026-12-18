@@ -25,7 +25,7 @@ build/              图标与 NSIS 安装脚本
 
 ## 开发与测试
 
-需要 Node.js 18+。
+需要 Node.js 20+。
 
 ```bash
 npm install
